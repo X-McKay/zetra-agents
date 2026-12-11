@@ -24,7 +24,7 @@ members = [
 [[package]]
 name = "agent-platform-contracts"
 version = "0.1.0"
-source = { git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fcontracts&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e#b7e905f13fbf8ab831c88c67209ab4a60111067e" }
+source = { git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fcontracts&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c#e8c48607d385e6c368958c8a3ae004e348a85b3c" }
 dependencies = [
     { name = "pyyaml" },
 ]
@@ -32,7 +32,7 @@ dependencies = [
 [[package]]
 name = "agent-runtime"
 version = "0.1.0"
-source = { git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e#b7e905f13fbf8ab831c88c67209ab4a60111067e" }
+source = { git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c#e8c48607d385e6c368958c8a3ae004e348a85b3c" }
 dependencies = [
     { name = "httpx" },
     { name = "mcp" },
@@ -58,11 +58,11 @@ dev = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "agent-platform-contracts", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fcontracts&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" },
+    { name = "agent-platform-contracts", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fcontracts&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" },
     { name = "pytest", specifier = "==9.2.0" },
     { name = "pytest-asyncio", specifier = "==1.4.1" },
     { name = "ruff", specifier = "==0.17.3" },
-    { name = "zetra-agents", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-tools&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" },
+    { name = "zetra-agents", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-tools&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" },
 ]
 
 [[package]]
@@ -761,7 +761,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agent-alias-rehearsal-pass"
@@ -772,7 +772,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agent-conformance"
@@ -783,7 +783,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agent-conformance-b"
@@ -794,7 +794,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agent-conformance-budget-day"
@@ -805,7 +805,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agent-conformance-budget-session"
@@ -816,7 +816,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agent-conformance-checkpoint"
@@ -827,7 +827,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agent-conformance-lifecycle"
@@ -838,7 +838,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agent-conformance-performance"
@@ -849,7 +849,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agent-conformance-protocol"
@@ -860,7 +860,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agent-conformance-transport"
@@ -871,29 +871,29 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agent-db-admin"
-version = "0.1.3"
+version = "0.2.0"
 source = { virtual = "agents/db-admin" }
 dependencies = [
     { name = "agent-runtime" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agent-investigator"
-version = "0.1.5"
+version = "0.2.0"
 source = { virtual = "agents/investigator" }
 dependencies = [
     { name = "agent-runtime" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agent-skill-rehearsal"
@@ -904,12 +904,12 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e" }]
+requires-dist = [{ name = "agent-runtime", git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-runtime&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c" }]
 
 [[package]]
 name = "zetra-agents"
 version = "0.1.0"
-source = { git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-tools&rev=b7e905f13fbf8ab831c88c67209ab4a60111067e#b7e905f13fbf8ab831c88c67209ab4a60111067e" }
+source = { git = "https://github.com/X-McKay/zetra.git?subdirectory=platform%2Fagent-tools&rev=e8c48607d385e6c368958c8a3ae004e348a85b3c#e8c48607d385e6c368958c8a3ae004e348a85b3c" }
 dependencies = [
     { name = "agent-platform-contracts" },
     { name = "pyyaml" },

@@ -1,7 +1,17 @@
-schema_version: 1
+schema_version: 2
 name: db-admin
-entrypoint: db_admin.agent:create_agent
+entrypoint: db_admin.factory:create_agent
 instructions: db_admin/instructions/base.md
+# What a session ends with: workspace/output.json, a valid db_admin.types.Advisory.
+output: db_admin.types:Advisory
+metadata:
+  contract_version: 1
+  # Writes its workspace (the evidence and the report), so not ephemeral.
+  execution_class: durable
+  # Reads redacted monitoring views of the shared PostgreSQL instance; changes nothing.
+  governance_tier: medium
+  # Database names, sizes and counters; no application rows, query text or users.
+  data_classification: internal
 model:
   backend: llm-main
   name: main
@@ -10,14 +20,26 @@ model:
 tools:
   - name: inspect_instance
     effect: remote_read
+    toolset: monitoring
+    timeout_seconds: 30
   - name: inspect_connections
     effect: remote_read
+    toolset: monitoring
+    timeout_seconds: 30
   - name: inspect_database_stats
     effect: remote_read
+    toolset: monitoring
+    timeout_seconds: 30
   - name: inspect_blocking
     effect: remote_read
+    toolset: monitoring
+    timeout_seconds: 30
   - name: write_report
     effect: workspace_write
+    toolset: report
+    timeout_seconds: 10
+skills:
+  - postgres-health-check
 requires:
   owner: 4785437+X-McKay@users.noreply.github.com
   description: Read-only database health adviser using redacted monitoring views through agentgateway

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "digest": "sha256:01b0b97b40bac4543c37185d626088b71716eb85dca1342cf135622fe8b4a73e",
+      "name": "postgres-health-check",
+      "version": "1.0.0"
+    }
+  ]
+}

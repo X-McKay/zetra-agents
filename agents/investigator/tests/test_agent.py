@@ -22,7 +22,7 @@ class FakeMcp:
 
 
 def tools(tmp_path, mcp):
-    from investigator.agent import create_agent
+    from investigator.factory import create_agent
 
     ctx = types.SimpleNamespace(workspace=tmp_path, instructions="", mcp=mcp)
     return {t.fn.__name__: t.fn for t in create_agent(ctx)["tools"]}
@@ -121,3 +121,40 @@ async def test_report_rejects_bad_narratives(tmp_path, content):
 
 async def test_report_requires_evidence(tmp_path):
     assert "error" in await tools(tmp_path, FakeMcp())["write_report"]("Unobserved")
+
+
+def test_each_tool_states_its_toolset_and_timeout(tmp_path):
+    from investigator.factory import create_agent
+
+    ctx = types.SimpleNamespace(workspace=tmp_path, instructions="", mcp=FakeMcp())
+    policy = {
+        t.fn.__name__: (t.effect, t.toolset, t.timeout_seconds) for t in create_agent(ctx)["tools"]
+    }
+    assert policy == {
+        "list_pods": ("remote_read", "cluster", 30),
+        "get_pod": ("remote_read", "cluster", 30),
+        "list_events": ("remote_read", "cluster", 30),
+        "write_report": ("workspace_write", "report", 10),
+    }
+    manifest = yaml.safe_load((ROOT / "agent.yaml").read_text())
+    assert policy == {
+        t["name"]: (t["effect"], t["toolset"], t["timeout_seconds"]) for t in manifest["tools"]
+    }
+
+
+def test_the_smoke_scenario_ends_with_a_report_that_cites_each_observation(tmp_path):
+    """A whole session as `just run investigator` runs it: the SDK's own boundary driver
+    with a scripted model and scripted gateway replies. Not a deployment check."""
+    from zetra_agents import local
+
+    result = local.run(ROOT, "smoke", out=tmp_path / "run")
+    assert result.ok, (result.outcome, result.detail, result.problems)
+    assert [b["tool"] for b in result.boundaries if b.get("tool")] == [
+        "list_pods",
+        "get_pod",
+        "list_events",
+        "write_report",
+    ]
+    report = result.report.read_text()
+    assert report.startswith("The pod investigator-demo-broken cannot start")
+    assert report.count("](evidence/") == 3
