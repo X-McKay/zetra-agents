@@ -1,0 +1,19 @@
+# One session of this agent on this machine: `just run db-admin` runs this file.
+# `model:` scripts what the model would say, turn by turn, and `mcp:` what the gateway
+# returns. Here the monitoring backend fails every call, which is the case the agent must
+# get right without a database: all four checks are attempted, each is recorded as
+# unavailable, and the report says unknown rather than healthy.
+task: Is the PostgreSQL instance healthy?
+mcp:
+  - tool: execute_sql
+    backend: postgres-admin
+    error: upstream unavailable
+model:
+  - call: skill_use
+    arguments: {skill: postgres-health-check}
+  - call: inspect_instance
+  - call: inspect_connections
+  - call: inspect_database_stats
+  - call: inspect_blocking
+  - call: write_report
+  - say: Report ready.

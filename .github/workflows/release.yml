@@ -43,7 +43,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - uses: X-McKay/zetra/.github/actions/agent-release@b7e905f13fbf8ab831c88c67209ab4a60111067e
+      - uses: X-McKay/zetra/.github/actions/agent-release@e8c48607d385e6c368958c8a3ae004e348a85b3c
         with:
           registry-username: ${{ secrets.REGISTRY_USERNAME }}
           registry-password: ${{ secrets.REGISTRY_PASSWORD }}

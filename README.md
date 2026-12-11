@@ -31,7 +31,10 @@ agents/<name>/                one directory per agent, a member of the root uv w
   agent.yaml                  manifest (spec 11.7), baked in as /app/agent.yaml
   deploy/agent.yaml           the Agent resource (spec 6.1): identity, models, MCP tools, budget
   pyproject.toml              this agent's dependencies (agent-runtime, pinned once at the root)
-  src/<package>/              create_agent(ctx) and the agent's instructions
+  src/<package>/              factory.py (create_agent), tools/ with one module or package
+                              per toolset, instructions/, and types.py for a typed output
+  skills/<skill>/             the agent's own skills (optional)
+  scenarios/                  scripted sessions for `just run <agent>`
   tests/                      unit tests
   verify_image.py             conformance fixtures only: checks the installed SDK override
   skills.lock                 rendered: the digest of each skill the agent lists
@@ -55,7 +58,16 @@ pin, `uv lock`, and `uv run --locked zetra-agents render`.
 
 ## Writing an agent
 
-An agent is a package whose `create_agent(ctx)` returns `{"tools": [Tool(fn, effect)]}`.
+An agent with code follows zetra's `docs/agent-structure.md` (spec schema 2), which maps
+each part of the playbook's reference architecture to a place here: `agent.yaml` is the
+Agent Spec and states the execution class, governance tier and data classification;
+`factory.py` only assembles; each toolset is a module under `tools/` and states its
+effect and a timeout; a procedure the model follows is a skill. `agents/db-admin` is the
+worked example and `agents/investigator` the small one. The conformance fixtures and
+rehearsal agents stay at schema 1 (zetra's `layout.SCHEMA_ONE`), and nothing joins them.
+
+The factory's `create_agent(ctx)` returns `{"tools": [...]}`, each a
+`Tool(fn, effect, toolset, timeout_seconds)`.
 `ctx.workspace` is the session's workspace, `ctx.instructions` the loaded instructions,
 and `ctx.mcp(backend, tool, arguments)` the only route out: it goes through the gateway
 with the agent's own token. Effects are `workspace_read`, `workspace_write` and
@@ -89,7 +101,8 @@ just build <agent>   # local image with the agent's target, not pushed
 
 ### Skills
 
-A skill is a directory under `skills/` in the [Agent Skills](https://agentskills.io) format:
+A skill is a directory under `skills/`, or under `agents/<name>/skills/` when one agent
+alone uses it, in the [Agent Skills](https://agentskills.io) format:
 `SKILL.md` says when and how to use it, and `zetra.yaml` beside it declares the scripts the
 platform may run and the tools the skill needs. An agent lists the skills it uses under
 `skills:` in `agent.yaml` (the one-file layout, with a `requires` block). `just render`

@@ -128,12 +128,16 @@ class Mcp:
         return {"backend": backend, "tool": tool, "text": text}
 
 
-def tools(tmp_path, monkeypatch, mcp):
-    from db_admin import agent
+def built(tmp_path, monkeypatch, mcp):
+    from db_admin import dependencies, factory
 
-    monkeypatch.setattr(agent, "now_utc", lambda: NOW)
+    monkeypatch.setattr(dependencies, "now_utc", lambda: NOW)
     ctx = SimpleNamespace(workspace=tmp_path, instructions="", mcp=mcp)
-    return {t.fn.__name__: t.fn for t in agent.create_agent(ctx)["tools"]}
+    return factory.create_agent(ctx)["tools"]
+
+
+def tools(tmp_path, monkeypatch, mcp):
+    return {t.fn.__name__: t.fn for t in built(tmp_path, monkeypatch, mcp)}
 
 
 @pytest.fixture
@@ -337,11 +341,11 @@ async def test_positive_blocking_is_reported_as_facts_not_absence(tmp_path, monk
 async def test_stale_saved_success_is_unknown_at_report_time(tmp_path, monkeypatch):
     from datetime import timedelta
 
-    from db_admin import agent
+    from db_admin import dependencies
 
     fns = tools(tmp_path, monkeypatch, Mcp())
     await collect_all(fns)
-    monkeypatch.setattr(agent, "now_utc", lambda: NOW + timedelta(minutes=6))
+    monkeypatch.setattr(dependencies, "now_utc", lambda: NOW + timedelta(minutes=6))
     result = await fns["write_report"]()
     report = (tmp_path / "report.md").read_text()
     assert result["coverage"] == "incomplete" and "stale_or_invalid_saved_result" in report
@@ -509,3 +513,70 @@ async def test_latest_invalid_saved_rows_do_not_resurrect_an_older_success(tmp_p
     assert "blocking: unavailable" in report and "stale_or_invalid_saved_result" in report
     assert observations["blocking"]["evidence"] not in report
     assert '"blocking_edges": 100' not in report
+
+
+def test_each_tool_states_its_toolset_and_timeout_and_the_manifest_agrees(tmp_path, monkeypatch):
+    policy = {
+        t.fn.__name__: (t.effect, t.toolset, t.timeout_seconds)
+        for t in built(tmp_path, monkeypatch, Mcp())
+    }
+    assert policy == {
+        **{name: ("remote_read", "monitoring", 30) for name in TOOLS - {"write_report"}},
+        "write_report": ("workspace_write", "report", 10),
+    }
+    manifest = yaml.safe_load((ROOT / "agent.yaml").read_text())
+    assert policy == {
+        t["name"]: (t["effect"], t["toolset"], t["timeout_seconds"]) for t in manifest["tools"]
+    }
+    assert manifest["metadata"] == {
+        "contract_version": 1,
+        "execution_class": "durable",
+        "governance_tier": "medium",
+        "data_classification": "internal",
+    }
+
+
+async def test_the_report_is_written_with_a_valid_typed_output(tmp_path, monkeypatch):
+    from agent_runtime import output
+
+    from db_admin.types import Advisory
+
+    fns = tools(tmp_path, monkeypatch, Mcp())
+    observations = await collect_all(fns)
+    assert (await fns["write_report"]())["status"] == "written"
+    assert output.completion_problem(tmp_path, "db_admin.types:Advisory") is None
+    advisory = output.read(tmp_path, Advisory)
+    assert advisory.coverage == "bounded_snapshot" and advisory.generated_at == STAMP
+    assert [(c.name, c.status, c.error) for c in advisory.checks] == [
+        (key, "available", None) for key in VIEW
+    ]
+    assert [c.evidence for c in advisory.checks] == [observations[k]["evidence"] for k in VIEW]
+    report = (tmp_path / "report.md").read_text()
+    assert advisory.advice and all(line in report for line in advisory.advice)
+    assert all(note in report for note in advisory.unknowns)
+
+
+async def test_the_typed_output_carries_fixed_codes_for_what_is_unknown(tmp_path, monkeypatch):
+    from agent_runtime import output
+
+    from db_admin.types import Advisory
+
+    mcp = Mcp(error=RuntimeError("private query SELECT sensitive_value FROM account"))
+    fns = tools(tmp_path, monkeypatch, mcp)
+    await collect_all(fns)
+    assert (await fns["write_report"]())["coverage"] == "incomplete"
+    advisory = output.read(tmp_path, Advisory)
+    assert advisory.coverage == "incomplete"
+    assert {(c.status, c.error) for c in advisory.checks} == {("unavailable", "mcp_unavailable")}
+    raw = (tmp_path / "output.json").read_text()
+    assert "sensitive_value" not in raw and "SELECT" not in raw and "RuntimeError" not in raw
+
+
+async def test_a_refused_report_writes_no_typed_output(tmp_path, monkeypatch):
+    from agent_runtime import output
+
+    fns = tools(tmp_path, monkeypatch, Mcp())
+    await fns["inspect_instance"]()
+    assert "missing_tools" in await fns["write_report"]()
+    assert not (tmp_path / "output.json").exists()
+    assert output.completion_problem(tmp_path, "db_admin.types:Advisory") is not None

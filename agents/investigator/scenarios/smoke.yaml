@@ -1,0 +1,25 @@
+# One session of this agent on this machine: `just run investigator` runs this file.
+# `model:` scripts what the model would say, turn by turn, and `mcp:` what the gateway
+# returns for each granted tool, so the run needs neither a model nor a cluster.
+task: Why is the demonstration pod not starting?
+mcp:
+  - tool: pods_list_in_namespace
+    backend: kubernetes
+    result: investigator-demo-broken 0/1 CreateContainerConfigError
+  - tool: pods_get
+    backend: kubernetes
+    result: investigator-demo-broken is waiting; configmap demo-config not found
+  - tool: events_list
+    backend: kubernetes
+    result: Warning Failed investigator-demo-broken configmap demo-config not found
+model:
+  - call: list_pods
+  - call: get_pod
+    arguments: {name: investigator-demo-broken}
+  - call: list_events
+  - call: write_report
+    arguments:
+      content: >-
+        The pod investigator-demo-broken cannot start because the ConfigMap demo-config
+        it mounts does not exist. Check whether demo-config was meant to be created.
+  - say: Report ready.

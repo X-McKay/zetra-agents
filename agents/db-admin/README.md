@@ -65,3 +65,29 @@ alias `main`, which the gateway backend `llm-main` resolves; the agent's grants 
 unchanged. `evaluation/suite.yaml` holds three read-only cases that every release runs against
 a live model; each asks for diagnostics and is judged by strings the written report must or
 must not contain.
+
+v0.2.0 gives the agent the structure in zetra `docs/agent-structure.md` (spec schema 2). The
+tools, their names, the SQL, the validation and the report text are unchanged; they moved:
+
+```
+agent.yaml                         the Agent Spec: governance block, tool policies, output
+skills/postgres-health-check/      the procedure and how to read an observation
+src/db_admin/factory.py            create_agent: assembles, holds no logic
+src/db_admin/dependencies.py       workspace, gateway route, evidence store, clock
+src/db_admin/types.py              Advisory, the typed output
+src/db_admin/strict.py             strict timestamp and JSON readers
+src/db_admin/instructions/base.md  the role and its hard limits
+src/db_admin/tools/monitoring/     toolset `monitoring`: the four fixed view reads (30 s each)
+src/db_admin/tools/report.py       toolset `report`: write_report (10 s)
+src/db_admin/tools/evidence.py     the bounded, content-addressed evidence store
+scenarios/smoke.yaml               `just run db-admin`: a scripted session, no database
+```
+
+Three things are new. `write_report` also writes `output.json`, a `db_admin.types.Advisory`
+(coverage, the four checks with fixed status and error codes, advice and unknowns), and the
+runtime completes a session only when that file is valid, so a session that stops without a
+report is an agent error. Each tool has a timeout the runtime enforces. The order of the
+checks and the rules for reading them moved from the system prompt to the skill, which the
+instructions tell the model to load first; `write_report` still refuses until all four checks
+were attempted, whatever the model read. How the live model behaves with the procedure in a
+skill is shown only by the evaluation suite a release runs, not by the tests here.
