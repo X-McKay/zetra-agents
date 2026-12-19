@@ -16,7 +16,7 @@ spec:
   capabilities:
     models:
       - backend: llm-main
-        models: [Qwen3.6-35B-A3B-NVFP4]
+        models: [Qwen4-35B-A3B-NVFP4]
         budget: {tokensPerDay: 5000000, tokensPerSession: 200000}
     mcp:
       - backend: kubernetes

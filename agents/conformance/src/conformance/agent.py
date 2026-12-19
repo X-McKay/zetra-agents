@@ -166,7 +166,7 @@ async def model_route_calls(token: str, *, transport=None) -> list[dict]:
         for _ in range(2):
             await asyncio.sleep(MODEL_SETTLE_SECONDS)
             for backend, model in (
-                ("llm-main", "Qwen3.6-35B-A3B-NVFP4"),
+                ("llm-main", "Qwen4-35B-A3B-NVFP4"),
                 ("llm-fast", "Qwen/Qwen3.5-0.8B"),
             ):
                 trace = traceparent()
