@@ -271,7 +271,7 @@ def test_model_probe_records_status_and_uses_one_token_without_retry(monkeypatch
         seen.append((request.url.path, request.headers.get("authorization")))
         body = json.loads(request.content)
         expected_model = (
-            "Qwen3.6-35B-A3B-NVFP4" if "llm-main" in request.url.path else "Qwen/Qwen3.5-0.8B"
+            "Qwen4-35B-A3B-NVFP4" if "llm-main" in request.url.path else "Qwen/Qwen3.5-0.8B"
         )
         assert body["model"] == expected_model and body["max_tokens"] == 1
         assert request.headers["Host"] == "inference.agents.internal"

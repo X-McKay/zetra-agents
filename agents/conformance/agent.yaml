@@ -6,8 +6,8 @@ entrypoint: conformance.agent:create_agent
 instructions: conformance/instructions/base.md
 model:
   backend: llm-main
-  name: Qwen3.6-35B-A3B-NVFP4
-  # Room for the model's thinking (llm-main runs --reasoning-parser qwen3) plus a tool
+  name: Qwen4-35B-A3B-NVFP4
+  # Room for the model's thinking (llm-main runs --reasoning-parser qwen4) plus a tool
   # call that repeats a ~300-character form; at 256 the reply was cut before the call.
   max_tokens: 2048
   temperature: 0
