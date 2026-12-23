@@ -6,7 +6,7 @@ entrypoint: investigator.agent:create_agent
 instructions: investigator/instructions/base.md
 model:
   backend: llm-main
-  name: Qwen3.6-35B-A3B-NVFP4
+  name: main
   max_tokens: 1024
   temperature: 0
 tools:
